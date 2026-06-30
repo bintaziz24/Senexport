@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment ça marche – SenExport</title>
+<meta name="description" content="Découvrez en 5 étapes simples comment SenExport organise votre import de produits marocains vers l'Afrique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.steps-full { display: flex; flex-direction: column; gap: 0; margin-top: 56px; position: relative; }
+
+.steps-full::before {
+  content: ''; position: absolute; left: 35px; top: 48px; bottom: 48px;
+  width: 2px; background: linear-gradient(to bottom, var(--orange), rgba(249,115,22,0.1));
+}
+
+.step-row {
+  display: grid; grid-template-columns: 80px 1fr; gap: 32px;
+  align-items: flex-start; margin-bottom: 48px; position: relative;
+}
+
+.step-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--orange); color: var(--white);
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 4px solid var(--white); box-shadow: 0 0 0 3px var(--orange), 0 8px 24px rgba(249,115,22,0.25);
+  flex-shrink: 0; position: relative; z-index: 1;
+}
+
+.step-content {
+  background: var(--cream); border-radius: 14px; padding: 32px 36px;
+  border: 1px solid var(--border); margin-top: 8px;
+}
+
+.step-content h3 { font-size: 1.2rem; margin-bottom: 12px; }
+.step-content p { color: var(--gray-mid); font-size: 0.93rem; line-height: 1.75; }
+
+.step-detail {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;
+}
+.step-tag {
+  background: var(--white); border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 500; color: var(--gray-mid);
+  display: flex; align-items: center; gap: 6px;
+}
+.step-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+.step-time {
+  font-size: 0.78rem; font-weight: 600; color: var(--orange);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 8px; display: block;
+}
+
+/* FAQ */
+.faq-section { background: var(--cream); }
+.faq-list { margin-top: 40px; }
+.faq-item {
+  border-bottom: 1px solid var(--border); padding: 20px 0;
+  cursor: pointer;
+}
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 600; font-size: 0.97rem;
+}
+.faq-q .icon { font-size: 1.2rem; color: var(--orange); transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-q .icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  color: var(--gray-mid); font-size: 0.92rem; line-height: 1.75;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-top: 14px; }
+
+@media (max-width: 700px) {
+  .steps-full::before { left: 28px; }
+  .step-row { grid-template-columns: 60px 1fr; gap: 16px; }
+  .step-circle { width: 58px; height: 58px; font-size: 1.2rem; }
+  .step-content { padding: 20px; }
+}
+</style>
+</head>
+<body class="page">
+
+<nav>
+  <a href="index.html" class="logo">Sen<span>Export</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="comment.html" class="active">Comment ça marche</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+  </ul>
+  <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Accueil</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="comment.html" onclick="toggleMenu()">Comment ça marche</a>
+  <a href="catalogue.html" onclick="toggleMenu()">Catalogue</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="devis.html" onclick="toggleMenu()" class="btn-primary">Devis gratuit</a>
+</div>
+
+<div class="page-hero">
+  <div class="inner">
+    <div class="hero-tag">Processus simplifié</div>
+    <h1>Comment <em>SenExport</em> travaille pour vous ?</h1>
+    <p>5 étapes claires, un seul interlocuteur, zéro stress. Voici comment nous gérons votre import de A à Z.</p>
+  </div>
+</div>
+
+<section style="background:var(--white);">
+  <div class="inner">
+    <div class="steps-full">
+
+      <div class="step-row reveal">
+        <div class="step-circle">1</div>
+        <div class="step-content">
+          <span class="step-time">Jour 1 · Immédiat</span>
+          <h3>📝 Vous envoyez votre demande</h3>
+          <p>Remplissez notre formulaire de devis ou contactez-nous directement sur WhatsApp. Dites-nous quel produit vous cherchez, en quelle quantité et quel est votre budget. Pas besoin d'être précis — nous vous guidons.</p>
+          <div class="step-detail">
+            <div class="step-tag"><div class="dot"></div>Formulaire en ligne</div>
+            <div class="step-tag"><div class="dot"></div>WhatsApp direct</div>
+            <div class="step-tag"><div class="dot"></div>Email</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row reveal">
+        <div class="step-circle">2</div>
+        <div class="step-content">
+          <span class="step-time">Sous 24h</span>
+          <h3>🔍 Nous recherchons le fournisseur idéal</h3>
+          <p>Notre équipe au Maroc active son réseau pour identifier les fournisseurs les mieux adaptés à votre demande. Nous vérifions leur sérieux, leur capacité de production et la qualité de leurs produits avant de vous proposer une sélection.</p>
+          <div class="step-detail">
+            <div class="step-tag"><div class="dot"></div>Réseau local Maroc</div>
+            <div class="step-tag"><div class="dot"></div>Contrôle qualité</div>
+            <div class="step-tag"><div class="dot"></div>Vérification fournisseur</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row reveal">
+        <div class="step-circle">3</div>
+        <div class="step-content">
+          <span class="step-time">Sous 48–72h</span>
+          <h3>🤝 Nous négocions le meilleur prix</h3>
+          <p>Une fois le fournisseur sélectionné, nous négocions directement pour obtenir le meilleur tarif possible. Vous recevez un devis clair et détaillé incluant le prix produit, les frais de transport et notre commission. Aucune surprise.</p>
+          <div class="step-detail">
+            <div class="step-tag"><div class="dot"></div>Prix producteur direct</div>
+            <div class="step-tag"><div class="dot"></div>Devis transparent</div>
+            <div class="step-tag"><div class="dot"></div>Aucun frais caché</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row reveal">
+        <div class="step-circle">4</div>
+        <div class="step-content">
+          <span class="step-time">Après votre validation</span>
+          <h3>📦 Nous organisons l'achat et le groupage</h3>
+          <p>Après votre accord, nous procédons à l'achat auprès du fournisseur. Vos marchandises sont regroupées dans notre entrepôt, conditionnées pour l'export et les documents douaniers sont préparés.</p>
+          <div class="step-detail">
+            <div class="step-tag"><div class="dot"></div>Achat sécurisé</div>
+            <div class="step-tag"><div class="dot"></div>Groupage Maroc</div>
+            <div class="step-tag"><div class="dot"></div>Documents export</div>
+            <div class="step-tag"><div class="dot"></div>Facture officielle</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-row reveal">
+        <div class="step-circle">5</div>
+        <div class="step-content">
+          <span class="step-time">15 à 30 jours selon destination</span>
+          <h3>🚚 Nous livrons dans votre pays</h3>
+          <p>Votre commande prend la route (ou la mer) vers votre pays. Vous recevez un suivi en temps réel. À l'arrivée, nous vous assistons pour les formalités douanières locales si nécessaire.</p>
+          <div class="step-detail">
+            <div class="step-tag"><div class="dot"></div>Transport maritime / terrestre</div>
+            <div class="step-tag"><div class="dot"></div>Suivi en temps réel</div>
+            <div class="step-tag"><div class="dot"></div>15+ pays en Afrique</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="inner">
+    <div class="centered">
+      <span class="section-label">Questions fréquentes</span>
+      <h2 class="section-title">Tout ce que vous devez savoir</h2>
+    </div>
+    <div class="faq-list" style="max-width:720px;margin:40px auto 0;">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quelle est la quantité minimum pour une commande ?</span><span class="icon">+</span></div>
+        <div class="faq-a">Il n'y a pas de minimum strict — nous travaillons avec des clients de toutes tailles. Cependant, pour les petites quantités, nous recommandons de grouper avec d'autres commandes pour optimiser les coûts de transport.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Comment sont calculés vos frais ?</span><span class="icon">+</span></div>
+        <div class="faq-a">Notre commission est incluse dans le devis global. Vous recevez un prix final clair avant toute validation. Pas de frais cachés, pas de surprises.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quels modes de paiement acceptez-vous ?</span><span class="icon">+</span></div>
+        <div class="faq-a">Nous acceptons le virement bancaire international, Western Union et d'autres modalités selon votre pays. Les détails sont précisés dans le devis.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Que se passe-t-il si le produit ne correspond pas à ce que j'avais demandé ?</span><span class="icon">+</span></div>
+        <div class="faq-a">Avant toute expédition, nous effectuons un contrôle qualité et vous partageons des photos ou vidéos de la marchandise pour validation. Vous approuvez avant l'envoi.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Pouvez-vous sourcer n'importe quel produit marocain ?</span><span class="icon">+</span></div>
+        <div class="faq-a">Dans la grande majorité des cas, oui. Contactez-nous avec votre besoin spécifique — même si le produit ne figure pas dans notre catalogue — et nous étudions la faisabilité gratuitement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>Prêt à démarrer votre première commande ?</h2>
+  <p>Devis gratuit, réponse en moins de 24h, sans engagement.</p>
+  <div class="cta-band-btns">
+    <a href="devis.html" class="btn-white">📋 Demander un devis</a>
+    <a href="https://wa.me/212600000000" target="_blank" class="btn-wa-outline">💬 WhatsApp</a>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="footer-logo">Sen<span>Export</span></a>
+  <p>© 2025 SenExport · Sourcing & Export Maroc → Afrique</p>
+  <ul class="footer-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="devis.html">Devis</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<a class="wa-float" href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" aria-label="WhatsApp">💬</a>
+<script src="script.js"></script>
+<script>
+function toggleFaq(item) {
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

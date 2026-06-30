@@ -1,0 +1,257 @@
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #F97316;
+  --orange-dark: #EA6A0A;
+  --black: #111111;
+  --gray-dark: #1A1A1A;
+  --gray-mid: #444444;
+  --gray-light: #888888;
+  --cream: #F5F5F0;
+  --white: #FFFFFF;
+  --border: #E5E5E0;
+  --green-wa: #25D366;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+a { color: inherit; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.35rem;
+  color: var(--black); text-decoration: none;
+}
+.logo span { color: var(--orange); }
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--gray-mid);
+  font-size: 0.9rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--orange); }
+
+.nav-cta {
+  background: var(--orange); color: var(--white) !important;
+  padding: 9px 20px; border-radius: 6px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--orange-dark) !important; }
+
+.burger {
+  display: none; background: none; border: none;
+  cursor: pointer; flex-direction: column; gap: 5px;
+}
+.burger span { display: block; width: 24px; height: 2px; background: var(--black); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 64px; left: 0; right: 0;
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 24px 5%; z-index: 99; flex-direction: column; gap: 20px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--black); font-weight: 500; font-size: 1rem;
+}
+
+/* ─── PAGE WRAPPER ─── */
+.page { padding-top: 64px; }
+
+/* ─── SECTION BASE ─── */
+section { padding: 80px 5%; }
+
+.inner { max-width: 1100px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.78rem; font-weight: 600; color: var(--orange);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 12px; display: block;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800; margin-bottom: 16px;
+}
+
+.section-sub {
+  color: var(--gray-mid); font-size: 1rem;
+  max-width: 580px; line-height: 1.75;
+}
+
+.centered { text-align: center; }
+.centered .section-sub { margin: 0 auto; }
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  background: var(--orange); color: var(--white);
+  padding: 14px 28px; border-radius: 8px;
+  font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+.btn-wa {
+  background: var(--green-wa); color: var(--white);
+  padding: 14px 28px; border-radius: 8px;
+  font-weight: 600; font-size: 0.95rem;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-wa:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-outline {
+  border: 2px solid var(--orange); color: var(--orange);
+  padding: 13px 28px; border-radius: 8px;
+  font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; background: transparent;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { background: var(--orange); color: var(--white); }
+
+.btn-white {
+  background: var(--white); color: var(--orange);
+  padding: 14px 30px; border-radius: 8px;
+  font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  transition: transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-white:hover { transform: translateY(-2px); }
+
+.btn-wa-outline {
+  background: transparent; color: var(--white);
+  padding: 13px 30px; border-radius: 8px;
+  font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.6);
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-wa-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  background: var(--orange);
+  padding: 64px 5%; text-align: center;
+}
+.cta-band h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--white); margin-bottom: 14px;
+}
+.cta-band p { color: rgba(255,255,255,0.85); margin-bottom: 32px; font-size: 1rem; }
+.cta-band-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--gray-dark);
+  padding: 40px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+  color: var(--white); text-decoration: none;
+}
+.footer-logo span { color: var(--orange); }
+footer p { color: #555; font-size: 0.82rem; }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a {
+  color: #555; text-decoration: none; font-size: 0.82rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--orange); }
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--green-wa); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 1.6rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.2s;
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-float::before {
+  content: 'WhatsApp direct';
+  position: absolute; right: 68px;
+  background: var(--black); color: var(--white);
+  font-size: 0.78rem; font-weight: 500;
+  padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+  opacity: 0; transform: translateX(8px); transition: all 0.25s;
+  pointer-events: none;
+}
+.wa-float:hover::before { opacity: 1; transform: translateX(0); }
+
+/* ─── PAGE HERO (inner pages) ─── */
+.page-hero {
+  background: var(--black); padding: 72px 5% 64px;
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 40%; background: linear-gradient(135deg, var(--orange), #C2550A);
+  clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+  opacity: 0.08;
+}
+.page-hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--orange), transparent);
+}
+.page-hero .inner { position: relative; z-index: 1; }
+.page-hero .hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.3);
+  color: var(--orange); font-size: 0.78rem; font-weight: 600;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 20px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.page-hero h1 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 14px; }
+.page-hero h1 em { color: var(--orange); font-style: normal; }
+.page-hero p { color: #999; font-size: 1rem; max-width: 560px; }
+
+/* ─── REVEAL ANIMATION ─── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  section { padding: 60px 5%; }
+}

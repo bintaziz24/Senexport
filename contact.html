@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – SenExport</title>
+<meta name="description" content="Contactez SenExport par WhatsApp, email ou via notre formulaire. Basés au Maroc, nous répondons sous 24h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-layout {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px;
+  align-items: start;
+}
+
+/* ── CARDS ── */
+.contact-cards { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-card {
+  display: flex; align-items: center; gap: 20px;
+  padding: 24px 28px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--white);
+  text-decoration: none; color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.contact-card:hover {
+  border-color: var(--orange);
+  box-shadow: 0 6px 24px rgba(249,115,22,0.1);
+  transform: translateX(4px);
+}
+
+.contact-card .card-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; flex-shrink: 0;
+}
+.card-icon.wa   { background: #DCFCE7; }
+.card-icon.mail { background: #EFF6FF; }
+.card-icon.loc  { background: #FFF7ED; }
+.card-icon.time { background: #F5F3FF; }
+
+.card-body strong { display: block; font-size: 0.97rem; margin-bottom: 4px; }
+.card-body span { color: var(--gray-light); font-size: 0.83rem; }
+.card-body .value {
+  display: block; color: var(--orange); font-weight: 600;
+  font-size: 0.9rem; margin-top: 4px;
+}
+
+/* ── QUICK MESSAGE ── */
+.quick-card {
+  background: var(--cream); border-radius: 16px;
+  border: 1px solid var(--border); overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+.quick-card-header {
+  background: var(--black); padding: 22px 28px;
+}
+.quick-card-header h3 { color: var(--white); font-size: 1.05rem; }
+.quick-card-header p { color: #888; font-size: 0.82rem; margin-top: 4px; }
+
+.quick-form { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+
+label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+input, select, textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 0.9rem;
+  background: var(--white); color: var(--black);
+  transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+}
+input:focus, textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+}
+textarea { resize: vertical; min-height: 110px; }
+
+.btn-send {
+  width: 100%; background: var(--orange); color: var(--white);
+  border: none; padding: 14px; border-radius: 8px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+}
+.btn-send:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+.quick-note {
+  text-align: center; font-size: 0.78rem; color: var(--gray-light); margin-top: 4px;
+}
+
+/* SUCCESS */
+.contact-success {
+  display: none; padding: 40px 28px; text-align: center;
+}
+.contact-success.show { display: block; }
+.contact-success .big { font-size: 3rem; margin-bottom: 12px; }
+.contact-success h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.contact-success p { color: var(--gray-mid); font-size: 0.9rem; }
+
+/* ── MAP PLACEHOLDER ── */
+.map-placeholder {
+  background: var(--black); border-radius: 14px;
+  padding: 40px; text-align: center; margin-top: 60px;
+  max-width: 1100px; margin-left: auto; margin-right: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+.map-placeholder h3 { color: var(--white); font-size: 1.2rem; margin-bottom: 8px; }
+.map-placeholder p { color: #888; font-size: 0.9rem; }
+.map-flag { font-size: 3rem; }
+
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .quick-form { padding: 20px; }
+}
+</style>
+</head>
+<body class="page">
+
+<nav>
+  <a href="index.html" class="logo">Sen<span>Export</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="comment.html">Comment ça marche</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+  </ul>
+  <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Accueil</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="comment.html" onclick="toggleMenu()">Comment ça marche</a>
+  <a href="catalogue.html" onclick="toggleMenu()">Catalogue</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="devis.html" onclick="toggleMenu()" class="btn-primary">Devis gratuit</a>
+</div>
+
+<div class="page-hero">
+  <div class="inner">
+    <div class="hero-tag">Disponibles 7j/7</div>
+    <h1>Contactez <em>SenExport</em></h1>
+    <p>Une question sur nos services ? Un produit à sourcer ? Écrivez-nous — nous répondons sous 24h, souvent beaucoup moins.</p>
+  </div>
+</div>
+
+<section style="background:var(--cream);">
+  <div class="contact-layout">
+
+    <!-- COORDONNÉES -->
+    <div class="contact-cards">
+
+      <a class="contact-card reveal" href="https://wa.me/212600000000?text=Bonjour%20SenExport" target="_blank">
+        <div class="card-icon wa">💬</div>
+        <div class="card-body">
+          <strong>WhatsApp</strong>
+          <span>Le moyen le plus rapide — réponse en moins d'1h</span>
+          <span class="value">+212 600 000 000</span>
+        </div>
+      </a>
+
+      <a class="contact-card reveal" href="mailto:contact@senexport.com">
+        <div class="card-icon mail">📧</div>
+        <div class="card-body">
+          <strong>Email</strong>
+          <span>Pour les demandes détaillées et documents officiels</span>
+          <span class="value">contact@senexport.com</span>
+        </div>
+      </a>
+
+      <div class="contact-card reveal">
+        <div class="card-icon loc">📍</div>
+        <div class="card-body">
+          <strong>Localisation</strong>
+          <span>Basés au Maroc, avec des partenaires logistiques dans toute l'Afrique</span>
+          <span class="value">Casablanca, Maroc 🇲🇦</span>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="card-icon time">⏱</div>
+        <div class="card-body">
+          <strong>Temps de réponse</strong>
+          <span>WhatsApp : généralement moins d'1 heure</span>
+          <span class="value">Email / Formulaire : sous 24h garanties</span>
+        </div>
+      </div>
+
+      <div class="contact-card reveal" style="background:var(--black);border-color:var(--black);">
+        <div style="font-size:2rem;">🌍</div>
+        <div class="card-body">
+          <strong style="color:var(--white);">Nous livrons dans 15+ pays africains</strong>
+          <span>Sénégal, CI, Mali, Guinée, Cameroun, Gabon, Congo, Ghana, Nigeria et plus...</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MESSAGE RAPIDE -->
+    <div class="quick-card reveal">
+      <div class="quick-card-header">
+        <h3>✉️ Envoyer un message rapide</h3>
+        <p>Redirigé vers WhatsApp pour une réponse immédiate</p>
+      </div>
+
+      <div class="quick-form" id="contactForm">
+        <div>
+          <label for="c-nom">Votre nom</label>
+          <input type="text" id="c-nom" placeholder="Nom complet">
+        </div>
+        <div>
+          <label for="c-wa">Votre WhatsApp</label>
+          <input type="tel" id="c-wa" placeholder="+221 77 000 00 00">
+        </div>
+        <div>
+          <label for="c-sujet">Sujet</label>
+          <select id="c-sujet">
+            <option value="">— Choisir un sujet —</option>
+            <option>Demande de devis</option>
+            <option>Question sur un produit</option>
+            <option>Informations logistique</option>
+            <option>Suivi de commande</option>
+            <option>Partenariat</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-msg">Votre message</label>
+          <textarea id="c-msg" placeholder="Décrivez votre besoin en quelques mots..."></textarea>
+        </div>
+        <button class="btn-send" onclick="sendContact()">💬 Envoyer via WhatsApp</button>
+        <p class="quick-note">Vous serez redirigé vers WhatsApp avec votre message pré-rempli</p>
+      </div>
+
+      <div class="contact-success" id="contactSuccess">
+        <div class="big">🚀</div>
+        <h3>Redirection en cours...</h3>
+        <p>Votre message s'ouvre dans WhatsApp.<br>Si rien ne se passe, <a href="https://wa.me/212600000000" target="_blank" style="color:var(--orange)">cliquez ici</a>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LOCALISATION -->
+  <div class="map-placeholder reveal">
+    <div>
+      <h3>📍 Basés à Casablanca, Maroc</h3>
+      <p>Notre équipe est sur place pour gérer vos achats, contrôler la qualité<br>et organiser l'expédition vers votre pays.</p>
+    </div>
+    <div style="text-align:center;">
+      <div class="map-flag">🇲🇦</div>
+      <p style="color:#888;font-size:0.82rem;margin-top:8px;">Casablanca · Maroc</p>
+    </div>
+    <a href="devis.html" class="btn-primary">Démarrer une commande →</a>
+  </div>
+
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">Sen<span>Export</span></a>
+  <p>© 2025 SenExport · Sourcing & Export Maroc → Afrique</p>
+  <ul class="footer-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="devis.html">Devis</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<a class="wa-float" href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" aria-label="WhatsApp">💬</a>
+<script src="script.js"></script>
+<script>
+function sendContact() {
+  const nom   = document.getElementById('c-nom').value.trim();
+  const wa    = document.getElementById('c-wa').value.trim();
+  const sujet = document.getElementById('c-sujet').value;
+  const msg   = document.getElementById('c-msg').value.trim();
+
+  if (!msg) { alert('Merci d\'écrire un message.'); return; }
+
+  const text = `Bonjour SenExport 👋\n\n${nom ? 'Nom: ' + nom + '\n' : ''}${wa ? 'WhatsApp: ' + wa + '\n' : ''}${sujet ? 'Sujet: ' + sujet + '\n' : ''}\nMessage: ${msg}`;
+
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactSuccess').classList.add('show');
+
+  setTimeout(() => {
+    window.open(`https://wa.me/212600000000?text=${encodeURIComponent(text)}`, '_blank');
+  }, 800);
+}
+</script>
+</body>
+</html>

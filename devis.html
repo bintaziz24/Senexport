@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demande de devis – SenExport</title>
+<meta name="description" content="Demandez un devis gratuit à SenExport. Réponse sous 24h pour votre sourcing et export depuis le Maroc vers l'Afrique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.devis-layout {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px;
+  align-items: start;
+}
+
+/* ── SIDEBAR INFO ── */
+.devis-info { position: sticky; top: 88px; }
+
+.devis-info h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.devis-info > p { color: var(--gray-mid); font-size: 0.93rem; line-height: 1.75; margin-bottom: 32px; }
+
+.perk-list { list-style: none; margin-bottom: 36px; }
+.perk-list li {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.perk-list li:last-child { border: none; }
+
+.perk-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #FFF7ED; display: flex; align-items: center;
+  justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+}
+
+.perk-list strong { display: block; font-size: 0.93rem; margin-bottom: 2px; }
+.perk-list span { color: var(--gray-light); font-size: 0.82rem; }
+
+.wa-direct {
+  background: var(--green-wa); color: var(--white);
+  padding: 14px 20px; border-radius: 10px;
+  text-decoration: none; font-weight: 600; font-size: 0.92rem;
+  display: flex; align-items: center; gap: 10px;
+  transition: opacity 0.2s;
+}
+.wa-direct:hover { opacity: 0.88; }
+
+.wa-note { font-size: 0.78rem; color: var(--gray-light); margin-top: 10px; text-align: center; }
+
+/* ── FORM CARD ── */
+.form-card {
+  background: var(--white); border-radius: 16px;
+  border: 1px solid var(--border); overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+}
+
+.form-card-header {
+  background: var(--black); padding: 24px 32px;
+  display: flex; align-items: center; gap: 14px;
+}
+.form-card-header h3 { color: var(--white); font-size: 1.1rem; }
+.form-card-header p { color: #888; font-size: 0.82rem; margin-top: 2px; }
+
+.form-body { padding: 32px; }
+
+.form-section-title {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--orange);
+  margin: 24px 0 16px; display: block;
+}
+.form-section-title:first-child { margin-top: 0; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-full { grid-column: 1 / -1; }
+
+label {
+  display: block; font-size: 0.82rem; font-weight: 600;
+  margin-bottom: 6px; color: var(--black);
+}
+label .req { color: var(--orange); }
+
+input, select, textarea {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 0.9rem;
+  background: var(--white); color: var(--black);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+}
+textarea { resize: vertical; min-height: 100px; }
+
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+.btn-submit {
+  width: 100%; background: var(--orange); color: var(--white);
+  border: none; padding: 16px; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem;
+  cursor: pointer; margin-top: 8px;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.01em;
+}
+.btn-submit:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+.form-note {
+  text-align: center; font-size: 0.78rem; color: var(--gray-light);
+  margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ── SUCCESS ── */
+.success-msg {
+  display: none; text-align: center; padding: 48px 32px;
+}
+.success-msg.show { display: block; }
+.success-check { font-size: 4rem; margin-bottom: 16px; }
+.success-msg h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.success-msg p { color: var(--gray-mid); font-size: 0.93rem; margin-bottom: 28px; line-height: 1.7; }
+.success-msg .btn-wa {
+  display: inline-flex; margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .devis-layout { grid-template-columns: 1fr; }
+  .devis-info { position: static; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-body { padding: 20px; }
+  .form-card-header { padding: 20px; }
+}
+</style>
+</head>
+<body class="page">
+
+<nav>
+  <a href="index.html" class="logo">Sen<span>Export</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="comment.html">Comment ça marche</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="devis.html" class="nav-cta active">Devis gratuit</a></li>
+  </ul>
+  <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Accueil</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="comment.html" onclick="toggleMenu()">Comment ça marche</a>
+  <a href="catalogue.html" onclick="toggleMenu()">Catalogue</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="devis.html" onclick="toggleMenu()" class="btn-primary">Devis gratuit</a>
+</div>
+
+<div class="page-hero">
+  <div class="inner">
+    <div class="hero-tag">Devis gratuit · Sans engagement</div>
+    <h1>Obtenez votre devis en <em>moins de 24h</em></h1>
+    <p>Remplissez le formulaire ci-dessous. Notre équipe vous contacte rapidement avec une proposition personnalisée.</p>
+  </div>
+</div>
+
+<section style="background:var(--cream);">
+  <div class="devis-layout">
+
+    <!-- SIDEBAR -->
+    <div class="devis-info reveal">
+      <h2>Pourquoi nous choisir ?</h2>
+      <p>Depuis le Maroc, nous gérons tout pour vous. Remplissez le formulaire une seule fois — nous nous occupons du reste.</p>
+
+      <ul class="perk-list">
+        <li>
+          <div class="perk-icon">⚡</div>
+          <div><strong>Réponse en moins de 24h</strong><span>Délai garanti, 7 jours sur 7</span></div>
+        </li>
+        <li>
+          <div class="perk-icon">💬</div>
+          <div><strong>Suivi WhatsApp direct</strong><span>Un interlocuteur dédié pour votre commande</span></div>
+        </li>
+        <li>
+          <div class="perk-icon">🔒</div>
+          <div><strong>Sans engagement</strong><span>Devis 100% gratuit, vous décidez ensuite</span></div>
+        </li>
+        <li>
+          <div class="perk-icon">🌍</div>
+          <div><strong>15+ pays desservis</strong><span>Toute l'Afrique de l'Ouest, Centrale et de l'Est</span></div>
+        </li>
+        <li>
+          <div class="perk-icon">📦</div>
+          <div><strong>Clé en main</strong><span>Sourcing, achat, logistique — on gère tout</span></div>
+        </li>
+      </ul>
+
+      <p style="font-size:0.87rem;color:var(--gray-mid);margin-bottom:14px;">Vous préférez contacter directement ?</p>
+      <a href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" class="wa-direct">
+        💬 Écrire sur WhatsApp maintenant
+      </a>
+      <p class="wa-note">Réponse généralement en moins d'1 heure</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card reveal">
+      <div class="form-card-header">
+        <div>
+          <h3>📋 Votre demande de devis</h3>
+          <p>Tous les champs marqués <span style="color:var(--orange)">*</span> sont obligatoires</p>
+        </div>
+      </div>
+
+      <div class="form-body" id="devisForm">
+
+        <span class="form-section-title">👤 Vos coordonnées</span>
+        <div class="form-grid">
+          <div>
+            <label for="nom">Nom complet <span class="req">*</span></label>
+            <input type="text" id="nom" placeholder="Votre nom complet">
+          </div>
+          <div>
+            <label for="whatsapp">Numéro WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="whatsapp" placeholder="+221 77 000 00 00">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="votre@email.com">
+          </div>
+          <div>
+            <label for="pays">Pays de livraison <span class="req">*</span></label>
+            <select id="pays">
+              <option value="">— Sélectionner —</option>
+              <option>Sénégal</option>
+              <option>Côte d'Ivoire</option>
+              <option>Mali</option>
+              <option>Guinée</option>
+              <option>Burkina Faso</option>
+              <option>Cameroun</option>
+              <option>Congo</option>
+              <option>Gabon</option>
+              <option>Mauritanie</option>
+              <option>Gambie</option>
+              <option>Sierra Leone</option>
+              <option>Liberia</option>
+              <option>Ghana</option>
+              <option>Nigeria</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <span class="form-section-title">📦 Votre commande</span>
+
+        <div class="form-grid">
+          <div class="form-full">
+            <label for="produit">Produit recherché <span class="req">*</span></label>
+            <input type="text" id="produit" placeholder="Ex : huile d'argan, savon beldi, dattes, épices...">
+          </div>
+          <div>
+            <label for="quantite">Quantité souhaitée <span class="req">*</span></label>
+            <input type="text" id="quantite" placeholder="Ex : 200 kg, 500 unités, 1 palette...">
+          </div>
+          <div>
+            <label for="budget">Budget estimé (€ ou $)</label>
+            <input type="text" id="budget" placeholder="Ex : 2 000 $">
+          </div>
+          <div class="form-full">
+            <label for="message">Précisions / message libre</label>
+            <textarea id="message" placeholder="Qualité souhaitée, conditionnement, délai souhaité, fréquence de commande, etc."></textarea>
+          </div>
+        </div>
+
+        <button class="btn-submit" onclick="submitDevis()">
+          👉 Envoyer ma demande de devis
+        </button>
+        <p class="form-note">🔒 Vos données sont confidentielles · Réponse garantie sous 24h</p>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-check">✅</div>
+        <h3>Demande envoyée avec succès !</h3>
+        <p>Merci pour votre demande.<br>Notre équipe vous contactera <strong>sous 24h</strong> sur WhatsApp pour vous proposer un devis personnalisé.</p>
+        <a href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20viens%20d'envoyer%20une%20demande%20de%20devis" target="_blank" class="btn-wa">
+          💬 Confirmer sur WhatsApp
+        </a>
+        <p style="margin-top:20px;font-size:0.82rem;color:var(--gray-light);">Vous pouvez aussi nous écrire directement si vous avez des questions.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">Sen<span>Export</span></a>
+  <p>© 2025 SenExport · Sourcing & Export Maroc → Afrique</p>
+  <ul class="footer-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="devis.html">Devis</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<a class="wa-float" href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" aria-label="WhatsApp">💬</a>
+<script src="script.js"></script>
+</body>
+</html>

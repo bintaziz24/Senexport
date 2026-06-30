@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue – SenExport</title>
+<meta name="description" content="Parcourez notre catalogue de produits marocains : alimentaire, cosmétique, artisanat. Demandez un prix directement sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.catalogue-tabs {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin: 36px 0; max-width: 1100px; margin-left: auto; margin-right: auto;
+}
+.tab {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 100px; padding: 9px 22px;
+  font-size: 0.87rem; font-weight: 500; cursor: pointer;
+  transition: all 0.2s;
+}
+.tab.active { background: var(--orange); border-color: var(--orange); color: var(--white); }
+.tab:hover:not(.active) { border-color: var(--orange); color: var(--orange); }
+
+.products-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+}
+
+.product-card {
+  background: var(--white); border-radius: 12px;
+  border: 1px solid var(--border); overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.product-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.09); transform: translateY(-2px); }
+
+.product-img {
+  height: 160px; display: flex; align-items: center;
+  justify-content: center; font-size: 3.5rem;
+}
+.product-img.ali { background: linear-gradient(135deg, #FFF7ED, #FEF3C7); }
+.product-img.cos { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+.product-img.div { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+
+.product-cat-badge {
+  font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--orange);
+  padding: 4px 10px; background: #FFF7ED; border-radius: 100px;
+  display: inline-block; margin-bottom: 10px;
+}
+
+.product-info { padding: 18px; }
+.product-info h4 { font-size: 0.97rem; margin-bottom: 8px; }
+.product-info p { font-size: 0.82rem; color: var(--gray-light); margin-bottom: 16px; line-height: 1.55; }
+
+.btn-price {
+  width: 100%; background: none; border: 1.5px solid var(--orange);
+  color: var(--orange); padding: 10px 16px; border-radius: 8px;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-price:hover { background: var(--orange); color: var(--white); }
+
+.custom-band {
+  background: var(--black); border-radius: 16px;
+  padding: 40px; margin: 40px auto 0; max-width: 1100px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap;
+}
+.custom-band h3 { color: var(--white); font-size: 1.2rem; margin-bottom: 8px; }
+.custom-band p { color: #888; font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .products-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="page">
+
+<nav>
+  <a href="index.html" class="logo">Sen<span>Export</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="comment.html">Comment ça marche</a></li>
+    <li><a href="catalogue.html" class="active">Catalogue</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+  </ul>
+  <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Accueil</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="comment.html" onclick="toggleMenu()">Comment ça marche</a>
+  <a href="catalogue.html" onclick="toggleMenu()">Catalogue</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="devis.html" onclick="toggleMenu()" class="btn-primary">Devis gratuit</a>
+</div>
+
+<div class="page-hero">
+  <div class="inner">
+    <div class="hero-tag">Produits marocains</div>
+    <h1>Notre <em>catalogue</em> de produits export</h1>
+    <p>Alimentaire, cosmétique, artisanat — cliquez sur un produit pour demander le prix directement sur WhatsApp.</p>
+  </div>
+</div>
+
+<section style="background:var(--cream);">
+  <div class="catalogue-tabs">
+    <button class="tab active" onclick="filterCatalogue('tous', this)">🗂 Tous les produits</button>
+    <button class="tab" onclick="filterCatalogue('alimentaire', this)">🍱 Alimentaire</button>
+    <button class="tab" onclick="filterCatalogue('cosmetique', this)">✨ Cosmétique</button>
+    <button class="tab" onclick="filterCatalogue('divers', this)">📦 Divers export</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <!-- ALIMENTAIRE -->
+    <div class="product-card reveal" data-cat="alimentaire">
+      <div class="product-img ali">🫒</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Alimentaire</div>
+        <h4>Huile d'olive marocaine</h4>
+        <p>Extra vierge, première pression à froid. Conditionnement en bidon 5L, 10L ou bouteille verre.</p>
+        <button class="btn-price" onclick="askPrice('Huile d\'olive marocaine extra vierge')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="alimentaire">
+      <div class="product-img ali">🍯</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Alimentaire</div>
+        <h4>Miel naturel du Maroc</h4>
+        <p>Variétés thym, euphorbe et jujube. Export en pot 500g, 1kg ou en vrac selon volume.</p>
+        <button class="btn-price" onclick="askPrice('Miel naturel du Maroc')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="alimentaire">
+      <div class="product-img ali">🌹</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Alimentaire</div>
+        <h4>Eau de rose naturelle</h4>
+        <p>Distillation traditionnelle de roses du Dadès. Usage alimentaire et cosmétique. En bidon ou flacon.</p>
+        <button class="btn-price" onclick="askPrice('Eau de rose naturelle du Dadès')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="alimentaire">
+      <div class="product-img ali">🌿</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Alimentaire</div>
+        <h4>Épices marocaines</h4>
+        <p>Cumin, ras el hanout, safran, curcuma... Conditionnement vrac ou sachets selon commande.</p>
+        <button class="btn-price" onclick="askPrice('Épices marocaines (préciser laquelle)')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="alimentaire">
+      <div class="product-img ali">🫙</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Alimentaire</div>
+        <h4>Dattes Medjool</h4>
+        <p>Dattes premium du Maroc, calibres variés. Conditionnement en boîte 500g ou en vrac.</p>
+        <button class="btn-price" onclick="askPrice('Dattes Medjool du Maroc')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <!-- COSMÉTIQUE -->
+    <div class="product-card reveal" data-cat="cosmetique">
+      <div class="product-img cos">🌿</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Cosmétique</div>
+        <h4>Huile d'argan pure</h4>
+        <p>100% naturelle, certifiée. Cosmétique ou alimentaire. Coopératives de femmes. Très exportée.</p>
+        <button class="btn-price" onclick="askPrice('Huile d\'argan pure certifiée')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="cosmetique">
+      <div class="product-img cos">🧴</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Cosmétique</div>
+        <h4>Savon beldi traditionnel</h4>
+        <p>Savon noir naturel à l'huile d'olive. En vrac ou conditionné. Très demandé en Afrique de l'Ouest.</p>
+        <button class="btn-price" onclick="askPrice('Savon beldi traditionnel marocain')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="cosmetique">
+      <div class="product-img cos">🌸</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Cosmétique</div>
+        <h4>Ghassoul (argile)</h4>
+        <p>Argile volcanique marocaine pour soin capillaire et peau. Poudre ou blocs. Export courant.</p>
+        <button class="btn-price" onclick="askPrice('Ghassoul argile marocaine')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="cosmetique">
+      <div class="product-img cos">🫧</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Cosmétique</div>
+        <h4>Huile de nigelle</h4>
+        <p>Huile de graines noires pressée à froid. Usage cosmétique et médicinal. Très prisée en Afrique.</p>
+        <button class="btn-price" onclick="askPrice('Huile de nigelle marocaine')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <!-- DIVERS -->
+    <div class="product-card reveal" data-cat="divers">
+      <div class="product-img div">🏺</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Artisanat</div>
+        <h4>Poterie artisanale</h4>
+        <p>Céramique de Fès et Safi. Tagines, assiettes, vases. Export par container ou groupage selon volume.</p>
+        <button class="btn-price" onclick="askPrice('Poterie artisanale marocaine')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="divers">
+      <div class="product-img div">🧺</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Artisanat</div>
+        <h4>Paniers & vannerie</h4>
+        <p>Paniers en osier, alfa et palmier. Artisanat traditionnel marocain. Conditionnement groupé.</p>
+        <button class="btn-price" onclick="askPrice('Paniers et vannerie artisanale marocaine')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="divers">
+      <div class="product-img div">🧴</div>
+      <div class="product-info">
+        <div class="product-cat-badge">Divers</div>
+        <h4>Produits d'entretien</h4>
+        <p>Produits d'hygiène et entretien fabriqués au Maroc. Vrac industriel ou conditionnement détail.</p>
+        <button class="btn-price" onclick="askPrice('Produits d\'entretien et hygiène marocains')">💬 Demander le prix</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CUSTOM BAND -->
+  <div class="custom-band reveal">
+    <div>
+      <h3>🔎 Vous ne trouvez pas ce que vous cherchez ?</h3>
+      <p>Nous sourçons n'importe quel produit marocain sur demande. Contactez-nous avec votre besoin spécifique.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="devis.html" class="btn-primary">📋 Faire une demande</a>
+      <a href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20cherche%20un%20produit%20qui%20n'est%20pas%20dans%20le%20catalogue" target="_blank" class="btn-wa">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">Sen<span>Export</span></a>
+  <p>© 2025 SenExport · Sourcing & Export Maroc → Afrique</p>
+  <ul class="footer-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="devis.html">Devis</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<a class="wa-float" href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" aria-label="WhatsApp">💬</a>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SenExport – Sourcing & Export Maroc → Afrique</title>
+<meta name="description" content="SenExport gère votre sourcing, négociation et export de produits marocains vers toute l'Afrique. Devis gratuit en moins de 24h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding-top: 64px;
+  background: var(--black);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -10%; right: -5%;
+  width: 55%; height: 130%;
+  background: linear-gradient(135deg, var(--orange), #C2550A);
+  clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+  opacity: 0.12;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--orange), transparent);
+}
+.hero-inner {
+  width: 90%; max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center; padding: 80px 0; position: relative; z-index: 1;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(249,115,22,0.15); border: 1px solid rgba(249,115,22,0.3);
+  color: var(--orange); font-size: 0.78rem; font-weight: 600;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 24px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--white); font-weight: 800; margin-bottom: 20px; }
+.hero h1 em { color: var(--orange); font-style: normal; }
+.hero-sub { color: #AAAAAA; font-size: 1.05rem; margin-bottom: 36px; line-height: 1.7; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Route card */
+.route-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 32px; width: 100%; max-width: 380px;
+}
+.route-label { color: var(--gray-light); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+.route-point { display: flex; align-items: flex-start; gap: 16px; }
+.route-dot-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.route-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--orange); background: var(--orange); }
+.route-dot.end { background: var(--white); }
+.route-line { width: 2px; height: 40px; background: linear-gradient(to bottom, var(--orange), rgba(249,115,22,0.3)); margin: 4px 0; }
+.route-info strong { color: var(--white); font-size: 1rem; display: block; }
+.route-info span { color: var(--gray-light); font-size: 0.82rem; }
+.route-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+.stat-box { background: rgba(249,115,22,0.1); border-radius: 8px; padding: 12px; text-align: center; }
+.stat-box strong { color: var(--orange); font-size: 1.4rem; font-family: 'Syne', sans-serif; display: block; }
+.stat-box span { color: #888; font-size: 0.75rem; }
+
+/* ── PROBLÈME / SOLUTION ── */
+.ps-section { background: var(--cream); }
+.ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 48px; }
+.ps-block h3 { font-size: 1.15rem; margin-bottom: 20px; }
+.ps-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.ps-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.ps-icon.prob { background: #FEE2E2; }
+.ps-icon.sol { background: #DCFCE7; }
+.ps-item p { font-size: 0.92rem; color: var(--gray-mid); margin-top: 3px; }
+.ps-item strong { font-size: 0.95rem; }
+
+/* ── SERVICES MINI ── */
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+.service-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 32px 28px;
+  transition: box-shadow 0.2s, border-color 0.2s; position: relative; overflow: hidden;
+}
+.service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); border-color: var(--orange); }
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-emoji { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+.service-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+.service-card p { color: var(--gray-mid); font-size: 0.9rem; line-height: 1.65; }
+
+/* ── HOW MINI ── */
+.how-mini { background: var(--black); }
+.steps-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 52px; position: relative; }
+.steps-row::before {
+  content: ''; position: absolute; top: 27px; left: 10%; right: 10%; height: 2px;
+  background: linear-gradient(90deg, var(--orange), rgba(249,115,22,0.2)); z-index: 0;
+}
+.step { text-align: center; padding: 0 10px; position: relative; z-index: 1; }
+.step-num {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--orange); color: var(--white);
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px; border: 3px solid var(--black); box-shadow: 0 0 0 2px var(--orange);
+}
+.step h4 { color: var(--white); font-size: 0.85rem; margin-bottom: 6px; }
+.step p { color: #666; font-size: 0.78rem; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .ps-grid { grid-template-columns: 1fr; gap: 32px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .steps-row { grid-template-columns: 1fr; gap: 24px; }
+  .steps-row::before { display: none; }
+}
+</style>
+</head>
+<body class="page">
+
+<nav>
+  <a href="index.html" class="logo">Sen<span>Export</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="comment.html">Comment ça marche</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+  </ul>
+  <button class="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Accueil</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="comment.html" onclick="toggleMenu()">Comment ça marche</a>
+  <a href="catalogue.html" onclick="toggleMenu()">Catalogue</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="devis.html" onclick="toggleMenu()" class="btn-primary">Devis gratuit</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">🌍 Maroc → Afrique</div>
+      <h1>Achetez et importez facilement des produits du <em>Maroc</em> vers l'Afrique</h1>
+      <p class="hero-sub">Sourcing, négociation, achat et export clé en main. Nous gérons tout le processus pour vous.</p>
+      <div class="hero-btns">
+        <a href="devis.html" class="btn-primary">📋 Demander un devis</a>
+        <a href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" class="btn-wa">💬 WhatsApp direct</a>
+      </div>
+    </div>
+    <div class="hero-visual" style="display:flex;justify-content:center;">
+      <div class="route-card">
+        <div class="route-label">Votre route commerciale</div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div class="route-point">
+            <div class="route-dot-wrap"><div class="route-dot"></div><div class="route-line"></div></div>
+            <div class="route-info"><strong>🇲🇦 Maroc</strong><span>Fournisseurs vérifiés · Prix négociés</span></div>
+          </div>
+          <div class="route-point">
+            <div class="route-dot-wrap"><div class="route-dot"></div><div class="route-line"></div></div>
+            <div class="route-info"><strong>📦 SenExport</strong><span>Groupage · Contrôle qualité</span></div>
+          </div>
+          <div class="route-point">
+            <div class="route-dot-wrap"><div class="route-dot end"></div></div>
+            <div class="route-info"><strong>🌍 Votre pays</strong><span>Livraison porte-à-porte</span></div>
+          </div>
+        </div>
+        <div class="route-stats">
+          <div class="stat-box"><strong>24h</strong><span>Délai de réponse</span></div>
+          <div class="stat-box"><strong>15+</strong><span>Pays desservis</span></div>
+          <div class="stat-box"><strong>100%</strong><span>Clé en main</span></div>
+          <div class="stat-box"><strong>0€</strong><span>Devis gratuit</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈME / SOLUTION -->
+<section class="ps-section">
+  <div class="inner">
+    <div class="centered">
+      <span class="section-label">Pourquoi SenExport ?</span>
+      <h2 class="section-title">Vous reconnaissez-vous dans ces situations ?</h2>
+    </div>
+    <div class="ps-grid reveal">
+      <div>
+        <h3>❌ Les difficultés habituelles</h3>
+        <div class="ps-item"><div class="ps-icon prob">😤</div><div><strong>Fournisseurs peu fiables</strong><p>Difficile de trouver des partenaires sérieux au Maroc sans être sur place.</p></div></div>
+        <div class="ps-item"><div class="ps-icon prob">💸</div><div><strong>Prix instables et opaques</strong><p>Impossible de négocier de bons tarifs sans réseau local et volume suffisant.</p></div></div>
+        <div class="ps-item"><div class="ps-icon prob">📦</div><div><strong>Logistique compliquée</strong><p>Transit, douanes, groupage — la chaîne logistique est un casse-tête.</p></div></div>
+      </div>
+      <div>
+        <h3>✅ La solution SenExport</h3>
+        <div class="ps-item"><div class="ps-icon sol">🔍</div><div><strong>Fournisseurs vérifiés sur place</strong><p>Notre réseau au Maroc garantit qualité, sérieux et traçabilité.</p></div></div>
+        <div class="ps-item"><div class="ps-icon sol">🤝</div><div><strong>Négociation directe</strong><p>Nous obtenons les meilleurs tarifs grâce à des achats groupés réguliers.</p></div></div>
+        <div class="ps-item"><div class="ps-icon sol">🚚</div><div><strong>Export clé en main</strong><p>Achat, groupage, documents, livraison — nous gérons tout.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES APERÇU -->
+<section style="background:var(--white);">
+  <div class="inner">
+    <div class="centered">
+      <span class="section-label">Nos services</span>
+      <h2 class="section-title">Une solution complète, de A à Z</h2>
+      <p class="section-sub">Que vous cherchiez un produit spécifique ou souhaitiez développer votre approvisionnement, SenExport gère l'intégralité du processus.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><span class="service-emoji">🔍</span><h3>Sourcing fournisseurs</h3><p>Identification et vérification des meilleurs producteurs et fournisseurs du Maroc.</p></div>
+      <div class="service-card reveal"><span class="service-emoji">🤝</span><h3>Négociation & achat</h3><p>Nous négocions en votre nom pour optimiser vos coûts d'achat au meilleur prix.</p></div>
+      <div class="service-card reveal"><span class="service-emoji">🚚</span><h3>Logistique & export</h3><p>Groupage, transit douanier et livraison dans 15+ pays africains.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <a href="services.html" class="btn-outline">Voir tous nos services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE APERÇU -->
+<section class="how-mini">
+  <div class="inner">
+    <div class="centered">
+      <span class="section-label">Le processus</span>
+      <h2 class="section-title" style="color:var(--white)">Comment ça marche ?</h2>
+      <p class="section-sub" style="color:#888;margin:0 auto;">5 étapes simples pour recevoir vos produits depuis le Maroc.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step reveal"><div class="step-num">1</div><h4>Votre demande</h4><p>Formulaire ou WhatsApp</p></div>
+      <div class="step reveal"><div class="step-num">2</div><h4>Recherche fournisseur</h4><p>Sélection et vérification</p></div>
+      <div class="step reveal"><div class="step-num">3</div><h4>Négociation prix</h4><p>Meilleur tarif garanti</p></div>
+      <div class="step reveal"><div class="step-num">4</div><h4>Achat & groupage</h4><p>Préparation expédition</p></div>
+      <div class="step reveal"><div class="step-num">5</div><h4>Livraison chez vous</h4><p>Suivi en temps réel</p></div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="comment.html" class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:#fff;">Voir le détail du processus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Prêt à importer depuis le Maroc ?</h2>
+  <p>Rejoignez les entreprises africaines qui font confiance à SenExport pour leur sourcing.</p>
+  <div class="cta-band-btns">
+    <a href="devis.html" class="btn-white">📋 Devis gratuit en 2 min</a>
+    <a href="https://wa.me/212600000000" target="_blank" class="btn-wa-outline">💬 WhatsApp maintenant</a>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="footer-logo">Sen<span>Export</span></a>
+  <p>© 2025 SenExport · Sourcing & Export Maroc → Afrique</p>
+  <ul class="footer-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="catalogue.html">Catalogue</a></li>
+    <li><a href="devis.html">Devis</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<a class="wa-float" href="https://wa.me/212600000000?text=Bonjour%20SenExport,%20je%20souhaite%20un%20devis" target="_blank" aria-label="WhatsApp">💬</a>
+<script src="script.js"></script>
+</body>
+</html>
